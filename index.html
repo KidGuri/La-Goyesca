@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taberna La Goyesca — Madrid · Cocina, Flamenco & Celebraciones</title>
+  <meta name="description" content="Taberna La Goyesca en Madrid. Cocina casera madrileña, espectáculos de flamenco y el espacio perfecto para celebraciones. Calle General Gallegos 3, Chamartín.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red:    #7A1E1E;
+      --red-dk: #5C1616;
+      --red-lt: #9E2B2B;
+      --gold:   #C09A50;
+      --black:  #1A1A1A;
+      --white:  #FFFFFF;
+      --cream:  #F8F4EE;
+      --beige:  #EDE5D8;
+      --border: #E0D5C5;
+      --text:   #2C2424;
+      --muted:  #888077;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; background:var(--white); color:var(--text); line-height:1.6; }
+
+    /* ─── NAV ───────────────────────────────────────────── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      background:rgba(255,255,255,0.97);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+      transition:box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow:0 2px 24px rgba(0,0,0,0.08); }
+    .nav-inner {
+      max-width:1200px; margin:0 auto; padding:0 40px;
+      display:flex; justify-content:space-between; align-items:center;
+      height:72px;
+    }
+    .nav-logo {
+      font-family:'Playfair Display',serif;
+      font-size:22px; font-weight:700; letter-spacing:0.5px;
+      color:var(--red); text-decoration:none;
+      display:flex; flex-direction:column; line-height:1.1;
+    }
+    .nav-logo span { font-size:10px; font-weight:400; font-family:'Inter',sans-serif; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+    .nav-links {
+      display:flex; align-items:center; gap:36px; list-style:none;
+    }
+    .nav-links a {
+      font-size:12px; font-weight:500; letter-spacing:1.5px;
+      text-transform:uppercase; color:var(--black);
+      text-decoration:none; transition:color 0.2s;
+    }
+    .nav-links a:hover { color:var(--red); }
+    .nav-phone {
+      font-size:13px; font-weight:600; color:var(--red) !important;
+      border:1px solid var(--border); padding:8px 18px;
+      border-radius:2px; transition:all 0.2s !important;
+    }
+    .nav-phone:hover { background:var(--red) !important; color:white !important; border-color:var(--red) !important; }
+
+    /* ─── HERO ──────────────────────────────────────────── */
+    .hero {
+      position:relative; height:100vh; min-height:640px;
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden;
+      padding-bottom:96px; /* room for stats bar */
+    }
+    .hero-bg {
+      position:absolute; inset:-16px;
+      background:url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/28/d6/cd/taberna-la-goyesca.jpg') center/cover no-repeat;
+      filter:blur(2px); opacity:0.5; z-index:0;
+    }
+    .hero-overlay {
+      position:absolute; inset:0; z-index:1;
+      background:linear-gradient(
+        160deg,
+        rgba(26,26,26,0.72) 0%,
+        rgba(26,26,26,0.50) 50%,
+        rgba(122,30,30,0.55) 100%
+      );
+    }
+    .hero-content {
+      position:relative; z-index:3;
+      text-align:center; padding:0 24px; max-width:820px;
+    }
+    .hero-eyebrow {
+      display:inline-block; font-size:11px; font-weight:500;
+      letter-spacing:5px; text-transform:uppercase;
+      color:var(--gold); margin-bottom:24px;
+    }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(48px,7vw,100px);
+      font-weight:700; line-height:1.0;
+      color:var(--white); margin-bottom:12px;
+    }
+    .hero h1 em { font-style:italic; color:rgba(255,255,255,0.75); }
+    .hero-tagline {
+      font-size:clamp(13px,1.8vw,17px); font-weight:300;
+      color:rgba(255,255,255,0.7); letter-spacing:3px;
+      text-transform:uppercase; margin-bottom:40px;
+    }
+    .hero-btns {
+      display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+    }
+    .btn-primary {
+      background:var(--red); color:white;
+      padding:15px 40px; border-radius:2px;
+      text-decoration:none; font-size:12px; font-weight:600;
+      letter-spacing:2px; text-transform:uppercase;
+      transition:all 0.25s;
+      border:1px solid var(--red);
+    }
+    .btn-primary:hover { background:var(--red-dk); border-color:var(--red-dk); transform:translateY(-1px); }
+    .btn-outline {
+      background:transparent; color:white;
+      padding:15px 40px; border-radius:2px;
+      text-decoration:none; font-size:12px; font-weight:500;
+      letter-spacing:2px; text-transform:uppercase;
+      border:1px solid rgba(255,255,255,0.45);
+      transition:all 0.25s;
+    }
+    .btn-outline:hover { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.8); }
+
+    /* ─── STATS BAR ─────────────────────────────────────── */
+    .stats-bar {
+      position:absolute; bottom:0; left:0; right:0; z-index:4;
+      background:rgba(26,26,26,0.92);
+      border-top:1px solid rgba(255,255,255,0.06);
+      padding:22px 0;
+    }
+    .stats-inner {
+      max-width:1200px; margin:0 auto; padding:0 40px;
+      display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    }
+    .stat-item {
+      text-align:center; padding:0 20px;
+      border-right:1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right:none; }
+    .stat-number {
+      font-family:'Playfair Display',serif;
+      font-size:28px; font-weight:700;
+      color:var(--gold); line-height:1; margin-bottom:5px;
+    }
+    .stat-label {
+      font-size:10px; font-weight:500; letter-spacing:2px;
+      text-transform:uppercase; color:rgba(255,255,255,0.45);
+    }
+
+    /* ─── SECTIONS COMMON ───────────────────────────────── */
+    section { padding:110px 0; }
+    .container { max-width:1200px; margin:0 auto; padding:0 40px; }
+    .section-label {
+      display:block; font-size:11px; font-weight:600;
+      letter-spacing:4px; text-transform:uppercase;
+      color:var(--red); margin-bottom:16px;
+    }
+    .section-title {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(36px,5vw,60px);
+      font-weight:700; color:var(--black); line-height:1.1;
+      margin-bottom:20px;
+    }
+    .section-title em { font-style:italic; color:var(--red); }
+    .section-sub {
+      font-size:16px; font-weight:300; color:var(--muted);
+      max-width:540px; line-height:1.85;
+    }
+    .divider {
+      width:48px; height:2px; background:var(--red);
+      margin:22px 0 36px;
+    }
+
+    /* ─── FILOSOFÍA (2-col) ─────────────────────────────── */
+    #filosofia { background:var(--white); }
+    .filosofia-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:100px;
+      align-items:center;
+    }
+    .filosofia-text p {
+      font-size:15px; font-weight:300; color:var(--muted);
+      line-height:1.9; margin-bottom:20px;
+    }
+    .filosofia-text .quote {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(20px,2.5vw,28px); font-style:italic;
+      color:var(--black); line-height:1.4;
+      border-left:3px solid var(--red); padding-left:24px;
+      margin:32px 0;
+    }
+    .filosofia-img {
+      position:relative;
+    }
+    .filosofia-img img {
+      width:100%; aspect-ratio:4/5; object-fit:cover;
+      display:block; border-radius:1px;
+    }
+    .filosofia-img::before {
+      content:''; position:absolute;
+      inset:-12px; border:1px solid var(--red);
+      z-index:-1; border-radius:1px;
+    }
+
+    /* ─── TRES PILARES ──────────────────────────────────── */
+    #pilares { background:var(--cream); }
+    .pilares-header { text-align:center; margin-bottom:64px; }
+    .pilares-header .section-sub { margin-inline:auto; }
+    .pilares-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:32px;
+    }
+    .pilar-card {
+      background:var(--white); padding:48px 36px;
+      border-radius:1px; text-align:center;
+      border-bottom:3px solid transparent;
+      transition:border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .pilar-card:hover {
+      border-bottom-color:var(--red);
+      transform:translateY(-4px);
+      box-shadow:0 12px 40px rgba(0,0,0,0.08);
+    }
+    .pilar-icon {
+      font-size:40px; display:block; margin-bottom:24px;
+      line-height:1;
+    }
+    .pilar-card h3 {
+      font-family:'Playfair Display',serif;
+      font-size:24px; font-weight:700; color:var(--black);
+      margin-bottom:14px;
+    }
+    .pilar-card p {
+      font-size:14px; font-weight:300; color:var(--muted);
+      line-height:1.8;
+    }
+
+    /* ─── CARTA ─────────────────────────────────────────── */
+    #carta { background:var(--white); }
+    .carta-header { text-align:center; margin-bottom:56px; }
+    .menu-tabs {
+      display:flex; justify-content:center; gap:0;
+      border-bottom:1px solid var(--border);
+      margin-bottom:52px; overflow-x:auto;
+      scrollbar-width:none; -ms-overflow-style:none;
+      flex-wrap:wrap;
+    }
+    .menu-tabs::-webkit-scrollbar { display:none; }
+    .tab-btn {
+      font-size:11px; font-weight:600; letter-spacing:2px;
+      text-transform:uppercase; color:var(--muted);
+      background:none; border:none; padding:14px 28px;
+      cursor:pointer; border-bottom:2px solid transparent;
+      transition:color 0.2s, border-color 0.2s;
+      white-space:nowrap;
+    }
+    .tab-btn:hover { color:var(--black); }
+    .tab-btn.active { color:var(--red); border-bottom-color:var(--red); }
+    .menu-panel { display:none; max-width:800px; margin:0 auto; }
+    .menu-panel.active { display:block; }
+    .menu-category { margin-bottom:44px; }
+    .menu-category h4 {
+      font-family:'Playfair Display',serif;
+      font-size:20px; font-weight:600; color:var(--black);
+      margin-bottom:6px; padding-bottom:12px;
+      border-bottom:1px solid var(--border);
+    }
+    .menu-category .cat-note {
+      font-size:12px; color:var(--muted); margin-bottom:18px;
+      letter-spacing:0.3px;
+    }
+    .menu-row {
+      display:flex; justify-content:space-between; align-items:baseline;
+      gap:24px; padding:11px 0;
+      border-bottom:1px dotted var(--border);
+    }
+    .menu-row:last-child { border-bottom:none; }
+    .menu-name { font-size:14px; color:var(--black); font-weight:400; flex:1; }
+    .menu-desc { font-size:12px; color:var(--muted); margin-top:2px; }
+    .menu-price {
+      font-family:'Playfair Display',serif;
+      font-size:16px; color:var(--red); font-weight:600;
+      white-space:nowrap; flex-shrink:0;
+    }
+
+    /* Menú del día special card */
+    .menu-dia-card {
+      background:var(--red); color:white;
+      padding:44px 48px; border-radius:2px;
+      display:grid; grid-template-columns:1fr auto;
+      gap:32px; align-items:center;
+    }
+    .menu-dia-card h3 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(24px,3vw,36px); font-weight:700;
+      margin-bottom:10px;
+    }
+    .menu-dia-card p { font-size:14px; opacity:0.8; line-height:1.7; }
+    .menu-dia-price {
+      text-align:center;
+    }
+    .menu-dia-price .amount {
+      font-family:'Playfair Display',serif;
+      font-size:64px; font-weight:700; line-height:1;
+      color:var(--gold);
+    }
+    .menu-dia-price .desc { font-size:11px; letter-spacing:2px; opacity:0.7; }
+
+    /* ─── GALERÍA ───────────────────────────────────────── */
+    #galeria { background:var(--cream); }
+    .galeria-header { text-align:center; margin-bottom:52px; }
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px; margin-bottom:36px;
+    }
+    .gallery-item {
+      overflow:hidden; position:relative;
+      aspect-ratio:4/3; cursor:pointer;
+    }
+    .gallery-item.wide { grid-column:span 2; }
+    .gallery-item img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition:transform 0.6s ease, filter 0.4s;
+      filter:brightness(0.92);
+    }
+    .gallery-item:hover img {
+      transform:scale(1.05); filter:brightness(1);
+    }
+    .gallery-socials {
+      display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+    }
+    .social-btn {
+      display:inline-flex; align-items:center; gap:10px;
+      padding:13px 28px; border-radius:2px;
+      text-decoration:none; font-size:12px; font-weight:600;
+      letter-spacing:1.5px; text-transform:uppercase;
+      transition:all 0.25s;
+    }
+    .social-btn.instagram {
+      background:var(--black); color:white;
+    }
+    .social-btn.instagram:hover { background:#333; }
+    .social-btn.tiktok {
+      background:white; color:var(--black);
+      border:1px solid var(--border);
+    }
+    .social-btn.tiktok:hover { border-color:var(--black); background:var(--cream); }
+    .social-btn svg { flex-shrink:0; }
+
+    /* ─── RESEÑAS ───────────────────────────────────────── */
+    #resenas { background:var(--white); }
+    .resenas-top {
+      display:flex; justify-content:space-between; align-items:flex-end;
+      margin-bottom:56px; flex-wrap:wrap; gap:32px;
+    }
+    .rating-block {
+      display:flex; align-items:center; gap:20px;
+    }
+    .rating-score {
+      font-family:'Playfair Display',serif;
+      font-size:72px; font-weight:700; color:var(--red);
+      line-height:1;
+    }
+    .rating-info { }
+    .rating-stars { color:var(--gold); font-size:18px; margin-bottom:4px; }
+    .rating-count { font-size:12px; color:var(--muted); letter-spacing:0.5px; }
+    .reviews-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    }
+    .review-card {
+      padding:32px; border:1px solid var(--border);
+      border-radius:2px; transition:border-color 0.3s, box-shadow 0.3s;
+    }
+    .review-card:hover {
+      border-color:var(--red);
+      box-shadow:0 4px 20px rgba(122,30,30,0.08);
+    }
+    .review-stars { color:var(--gold); font-size:13px; margin-bottom:16px; }
+    .review-text {
+      font-family:'Playfair Display',serif;
+      font-size:15px; font-style:italic; color:var(--black);
+      line-height:1.75; margin-bottom:20px;
+    }
+    .review-author {
+      font-size:11px; font-weight:600; letter-spacing:1.5px;
+      text-transform:uppercase; color:var(--muted);
+    }
+    .review-source {
+      display:inline-block; font-size:10px; color:var(--red);
+      letter-spacing:1px; margin-top:4px;
+    }
+
+    /* ─── HORARIOS ──────────────────────────────────────── */
+    #horarios { background:var(--cream); }
+    .horarios-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:80px;
+    }
+    .hours-table { width:100%; margin-top:8px; }
+    .hours-row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:14px 0; border-bottom:1px solid var(--border);
+      font-size:14px;
+    }
+    .hours-row:last-child { border-bottom:none; }
+    .hours-day { color:var(--muted); }
+    .hours-time { font-weight:600; color:var(--black); }
+    .hours-time.closed { color:var(--border); font-weight:400; }
+    .hours-note {
+      margin-top:24px; padding:16px 20px;
+      background:white; border-radius:2px;
+      border-left:3px solid var(--gold);
+      font-size:13px; color:var(--muted); line-height:1.7;
+    }
+    .contact-box {
+      background:var(--black); color:white;
+      padding:44px; border-radius:2px;
+    }
+    .contact-box h3 {
+      font-family:'Playfair Display',serif;
+      font-size:28px; font-weight:700;
+      margin-bottom:32px;
+    }
+    .contact-row {
+      display:flex; align-items:flex-start; gap:16px;
+      margin-bottom:24px;
+    }
+    .contact-row:last-of-type { margin-bottom:32px; }
+    .contact-row .icon {
+      width:38px; height:38px;
+      background:rgba(255,255,255,0.08);
+      border-radius:2px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:16px; flex-shrink:0;
+    }
+    .contact-label {
+      font-size:10px; font-weight:600; letter-spacing:2px;
+      text-transform:uppercase; color:rgba(255,255,255,0.4);
+      margin-bottom:4px;
+    }
+    .contact-value {
+      font-size:15px; color:white; text-decoration:none;
+      font-weight:400; display:block; transition:color 0.2s;
+    }
+    a.contact-value:hover { color:var(--gold); }
+    .reserve-btn {
+      display:block; text-align:center;
+      background:var(--red); color:white;
+      padding:15px; border-radius:2px; text-decoration:none;
+      font-weight:600; font-size:12px; letter-spacing:2px;
+      text-transform:uppercase; transition:background 0.2s;
+    }
+    .reserve-btn:hover { background:var(--red-lt); }
+
+    /* ─── MAP ───────────────────────────────────────────── */
+    .map-wrap { height:440px; overflow:hidden; }
+    .map-wrap iframe { width:100%; height:100%; border:0; display:block; }
+
+    /* ─── FOOTER ────────────────────────────────────────── */
+    footer {
+      background:var(--black); color:white;
+      padding:72px 0 36px;
+    }
+    .footer-inner { max-width:1200px; margin:0 auto; padding:0 40px; }
+    .footer-top {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:56px; margin-bottom:56px;
+    }
+    .footer-logo {
+      font-family:'Playfair Display',serif;
+      font-size:26px; font-weight:700; color:white;
+      margin-bottom:16px; display:block;
+    }
+    .footer-logo span {
+      display:block; font-family:'Inter',sans-serif;
+      font-size:10px; font-weight:400; letter-spacing:3px;
+      text-transform:uppercase; color:rgba(255,255,255,0.35);
+    }
+    .footer-brand p {
+      font-size:13px; color:rgba(255,255,255,0.4);
+      line-height:1.8; max-width:280px;
+    }
+    .footer-social-row {
+      display:flex; gap:12px; margin-top:24px;
+    }
+    .footer-social-btn {
+      display:flex; align-items:center; justify-content:center;
+      width:38px; height:38px;
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:2px; text-decoration:none;
+      color:rgba(255,255,255,0.5);
+      transition:all 0.2s;
+    }
+    .footer-social-btn:hover {
+      border-color:var(--red); color:white; background:var(--red);
+    }
+    .footer-col h4 {
+      font-size:11px; font-weight:600; letter-spacing:3px;
+      text-transform:uppercase; color:rgba(255,255,255,0.4);
+      margin-bottom:20px;
+    }
+    .footer-col a, .footer-col p {
+      display:block; font-size:13px;
+      color:rgba(255,255,255,0.55);
+      text-decoration:none; line-height:2.2;
+      transition:color 0.2s;
+    }
+    .footer-col a:hover { color:white; }
+    .footer-bottom {
+      display:flex; justify-content:space-between; align-items:center;
+      padding-top:28px; border-top:1px solid rgba(255,255,255,0.08);
+      flex-wrap:wrap; gap:12px;
+    }
+    .footer-bottom p { font-size:12px; color:rgba(255,255,255,0.2); }
+
+    /* ─── ANIMATIONS ────────────────────────────────────── */
+    .hero-eyebrow, .hero h1, .hero-tagline, .hero-btns, .stat-item {
+      opacity:0; transform:translateY(22px);
+      transition:opacity 0.8s ease, transform 0.8s ease;
+    }
+    .hero-eyebrow  { transition-delay:0.10s; }
+    .hero h1       { transition-delay:0.28s; }
+    .hero-tagline  { transition-delay:0.44s; }
+    .hero-btns     { transition-delay:0.58s; }
+    .stat-item:nth-child(1) { transition-delay:0.70s; }
+    .stat-item:nth-child(2) { transition-delay:0.80s; }
+    .stat-item:nth-child(3) { transition-delay:0.90s; }
+    .stat-item:nth-child(4) { transition-delay:1.00s; }
+
+    .hero.hero-loaded .hero-eyebrow,
+    .hero.hero-loaded h1,
+    .hero.hero-loaded .hero-tagline,
+    .hero.hero-loaded .hero-btns,
+    .hero.hero-loaded .stat-item {
+      opacity:1; transform:translateY(0);
+    }
+
+    .fade-up {
+      opacity:0; transform:translateY(28px);
+      transition:opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+
+    /* ─── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width:1024px) {
+      .footer-top { grid-template-columns:1fr 1fr; gap:40px; }
+      .pilares-grid { gap:20px; }
+    }
+
+    @media (max-width:768px) {
+      /* Nav */
+      .nav-inner { padding:0 20px; height:60px; }
+      .nav-links { display:none; }
+      .nav-logo { font-size:18px; }
+
+      /* Hero */
+      .hero { padding-bottom:80px; }
+      .hero-content { padding:0 20px; }
+      .hero h1 { font-size:clamp(38px,12vw,60px); }
+
+      /* Stats — 4-col single row, compact */
+      .stats-bar { padding:14px 0; }
+      .stats-inner { padding:0 12px; grid-template-columns:repeat(4,1fr); }
+      .stat-item { padding:0 4px; }
+      .stat-number { font-size:15px; white-space:nowrap; margin-bottom:2px; }
+      .stat-label { font-size:7px; letter-spacing:0.6px; white-space:nowrap; }
+
+      /* Sections */
+      section { padding:70px 0; }
+      .container { padding:0 20px; }
+
+      /* Filosofía */
+      .filosofia-grid { grid-template-columns:1fr; gap:48px; }
+      .filosofia-img { order:-1; }
+      .filosofia-img::before { display:none; }
+
+      /* Pilares */
+      .pilares-grid { grid-template-columns:1fr; gap:16px; }
+      .pilar-card { padding:36px 28px; }
+
+      /* Carta */
+      .menu-tabs { justify-content:flex-start; }
+      .tab-btn { font-size:10px; padding:12px 16px; }
+      .menu-dia-card {
+        grid-template-columns:1fr; gap:20px;
+        padding:32px 28px; text-align:center;
+      }
+      .menu-dia-price .amount { font-size:52px; }
+
+      /* Gallery */
+      .gallery-grid { grid-template-columns:repeat(2,1fr); gap:6px; }
+      .gallery-item.wide { grid-column:span 2; }
+
+      /* Reviews */
+      .reviews-grid { grid-template-columns:1fr; gap:16px; }
+      .resenas-top { flex-direction:column; align-items:flex-start; gap:20px; }
+      .rating-score { font-size:56px; }
+
+      /* Horarios */
+      .horarios-grid { grid-template-columns:1fr; gap:48px; }
+
+      /* Footer */
+      .footer-inner { padding:0 20px; }
+      .footer-top { grid-template-columns:1fr; gap:32px; }
+      .footer-bottom { flex-direction:column; text-align:center; gap:8px; }
+    }
+
+    @media (max-width:480px) {
+      .hero h1 { font-size:clamp(32px,11vw,48px); }
+      .gallery-grid { grid-template-columns:1fr; }
+      .gallery-item.wide { grid-column:span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      La Goyesca
+      <span>Taberna · Madrid</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#filosofia">Nosotros</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
+      <li><a href="#horarios">Horarios</a></li>
+      <li><a href="tel:+34913459826" class="nav-phone">+34 913 459 826</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────── -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Madrid · Chamartín · Desde siempre</div>
+    <h1>La <em>Goyesca</em></h1>
+    <p class="hero-tagline">Cocina &nbsp;·&nbsp; Flamenco &nbsp;·&nbsp; Celebración</p>
+    <div class="hero-btns">
+      <a href="tel:+34913459826" class="btn-primary">Reservar Mesa</a>
+      <a href="#carta" class="btn-outline">Ver la Carta</a>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-number">3.8★</div>
+        <div class="stat-label">Google Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">141</div>
+        <div class="stat-label">Opiniones</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">€11</div>
+        <div class="stat-label">Menú del Día</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">Arte</div>
+        <div class="stat-label">Flamenco en Vivo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FILOSOFÍA ─────────────────────────────────────────── -->
+<section id="filosofia">
+  <div class="container">
+    <div class="filosofia-grid">
+      <div class="filosofia-text fade-up">
+        <span class="section-label">Quiénes somos</span>
+        <h2 class="section-title">Un rincón del<br><em>alma madrileña</em></h2>
+        <div class="divider"></div>
+        <blockquote class="quote">"Cocina casera, arte flamenco y el calor de un barrio que te acoge como a los suyos."</blockquote>
+        <p>La Goyesca es mucho más que una taberna. En el corazón del barrio de Chamartín, hemos creado un espacio donde la gastronomía tradicional madrileña se funde con el arte del flamenco para crear una experiencia única e irrepetible.</p>
+        <p>Aquí la comida es honesta, de producto fresco y recetas de siempre. Y cuando el espectáculo empieza, la taberna se transforma: el compás de la guitarra, el golpe del zapateado y la voz del cante llegan directos al alma.</p>
+        <div style="margin-top:32px;">
+          <a href="#pilares" class="btn-primary" style="display:inline-block;">Descubrir más</a>
+        </div>
+      </div>
+      <div class="filosofia-img fade-up">
+        <img
+          src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/28/d6/cc/taberna-la-goyesca.jpg"
+          alt="Interior Taberna La Goyesca"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRES PILARES ──────────────────────────────────────── -->
+<section id="pilares">
+  <div class="container">
+    <div class="pilares-header fade-up">
+      <span class="section-label">Lo que nos define</span>
+      <h2 class="section-title">Tres razones para venir</h2>
+      <p class="section-sub">Todo lo que hace a La Goyesca especial, en un solo espacio en el corazón de Madrid.</p>
+    </div>
+    <div class="pilares-grid">
+      <div class="pilar-card fade-up">
+        <span class="pilar-icon">🍽️</span>
+        <h3>Cocina Casera</h3>
+        <p>Fabada asturiana, albóndigas en salsa, calamares a la romana, jamón ibérico… Recetas de siempre, producto fresco cada día y el sabor de la cocina de Madrid en su estado más puro.</p>
+      </div>
+      <div class="pilar-card fade-up">
+        <span class="pilar-icon">💃</span>
+        <h3>Flamenco & Arte</h3>
+        <p>La Goyesca vibra con el arte del flamenco. Yolanda baila, Pascual canta ópera y Zoilo dirige una taberna que es en sí misma un espectáculo. Ven a cenar y quédate al arte.</p>
+      </div>
+      <div class="pilar-card fade-up">
+        <span class="pilar-icon">🎉</span>
+        <h3>Celebraciones</h3>
+        <p>El espacio perfecto para celebrar lo que importa. Cumpleaños, despedidas, comidas de empresa o cualquier excusa para reunir a los tuyos. Personalizamos cada evento a tu medida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CARTA ─────────────────────────────────────────────── -->
+<section id="carta">
+  <div class="container">
+    <div class="carta-header fade-up">
+      <span class="section-label">Lo que cocinamos</span>
+      <h2 class="section-title">La Carta</h2>
+      <p class="section-sub" style="margin-inline:auto;">Cocina tradicional madrileña con producto fresco. Sin artificios, con generosidad.</p>
+    </div>
+
+    <div class="menu-tabs fade-up">
+      <button class="tab-btn active" data-panel="tapas">Tapas & Entrantes</button>
+      <button class="tab-btn" data-panel="platos">Platos</button>
+      <button class="tab-btn" data-panel="menu">Menú del Día</button>
+      <button class="tab-btn" data-panel="cocktails">Cócteles</button>
+    </div>
+
+    <!-- TAPAS -->
+    <div class="menu-panel active" id="panel-tapas">
+      <div class="menu-category">
+        <h4>Tapas & Entrantes</h4>
+        <div class="menu-row">
+          <div><div class="menu-name">Croquetas de la Casa</div><div class="menu-desc">Jamón ibérico, bechamel cremosa</div></div>
+          <div class="menu-price">€6</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Pincho de Tortilla</div><div class="menu-desc">Tortilla de patata jugosa al estilo madrileño</div></div>
+          <div class="menu-price">€2.50</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Ensaladilla Rusa</div><div class="menu-desc">Receta casera con bonito y mayonesa</div></div>
+          <div class="menu-price">€6</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Calamares a la Romana</div><div class="menu-desc">Con limón y salsa alioli</div></div>
+          <div class="menu-price">€9</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Jamón Ibérico</div><div class="menu-desc">Cortado a cuchillo, con pan tumaca</div></div>
+          <div class="menu-price">€11</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Albóndigas en Salsa</div><div class="menu-desc">En salsa de tomate casera — las más pedidas</div></div>
+          <div class="menu-price">€8</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Cazuelitas Variadas</div><div class="menu-desc">Selección de cazuelitas del día</div></div>
+          <div class="menu-price">€7</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Gazpacho Casero</div><div class="menu-desc">Frío, con guarnición de huevo y jamón</div></div>
+          <div class="menu-price">€5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATOS -->
+    <div class="menu-panel" id="panel-platos">
+      <div class="menu-category">
+        <h4>Platos Principales</h4>
+        <div class="menu-row">
+          <div><div class="menu-name">Fabada Asturiana</div><div class="menu-desc">Receta tradicional con fabes, morcilla y chorizo</div></div>
+          <div class="menu-price">€11</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Cachopo Asturiano</div><div class="menu-desc">Ternera rellena de jamón y queso, empanado</div></div>
+          <div class="menu-price">€14</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Codornices Guisadas</div><div class="menu-desc">Estofado con verduras y vino blanco</div></div>
+          <div class="menu-price">€10</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Bacalao al Pil-Pil</div><div class="menu-desc">Bacalao confitado en aceite de oliva y ajo</div></div>
+          <div class="menu-price">€12</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Solomillo a la Pimienta</div><div class="menu-desc">Con salsa de pimienta verde y patatas</div></div>
+          <div class="menu-price">€13</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Lentejas Caseras</div><div class="menu-desc">Con chorizo, zanahoria y laurel</div></div>
+          <div class="menu-price">€8</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Pollo al Ajillo</div><div class="menu-desc">Pollo de corral, ajo laminado y vino blanco</div></div>
+          <div class="menu-price">€9</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENÚ DEL DÍA -->
+    <div class="menu-panel" id="panel-menu">
+      <div class="menu-dia-card">
+        <div>
+          <h3>Menú del Día</h3>
+          <p>Primer plato + Segundo plato + Postre o Café + Bebida incluida.<br>Cambia cada día con producto fresco de temporada. Disponible de lunes a viernes.</p>
+        </div>
+        <div class="menu-dia-price">
+          <div class="amount">€11</div>
+          <div class="desc">Lunes · Viernes</div>
+        </div>
+      </div>
+      <div class="menu-category" style="margin-top:40px;">
+        <h4>Primeros habituales</h4>
+        <div class="menu-row"><div><div class="menu-name">Sopa del día</div></div></div>
+        <div class="menu-row"><div><div class="menu-name">Ensalada mixta</div></div></div>
+        <div class="menu-row"><div><div class="menu-name">Lentejas caseras</div></div></div>
+        <div class="menu-row"><div><div class="menu-name">Gazpacho (en verano)</div></div></div>
+      </div>
+      <div class="menu-category">
+        <h4>Segundos habituales</h4>
+        <div class="menu-row"><div><div class="menu-name">Filete de ternera a la plancha</div></div></div>
+        <div class="menu-row"><div><div class="menu-name">Pollo al ajillo</div></div></div>
+        <div class="menu-row"><div><div class="menu-name">Merluza al horno</div></div></div>
+        <div class="menu-row"><div><div class="menu-name">Albóndigas en salsa</div></div></div>
+      </div>
+      <div class="menu-category">
+        <h4>Postres habituales</h4>
+        <div class="menu-row"><div><div class="menu-name">Flan casero</div></div></div>
+        <div class="menu-row"><div><div class="menu-name">Fruta del tiempo</div></div></div>
+        <div class="menu-row"><div><div class="menu-name">Yogur</div></div></div>
+      </div>
+    </div>
+
+    <!-- CÓCTELES -->
+    <div class="menu-panel" id="panel-cocktails">
+      <div class="menu-category">
+        <h4>Cócteles & Combinados</h4>
+        <div class="menu-row">
+          <div><div class="menu-name">Gin-Tonic</div><div class="menu-desc">Gin premium con tónica artesanal</div></div>
+          <div class="menu-price">€9</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Mamá Bahamas</div><div class="menu-desc">Ron, zumo de piña y coco</div></div>
+          <div class="menu-price">€9</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Old Fashioned</div><div class="menu-desc">Bourbon, azúcar, angostura</div></div>
+          <div class="menu-price">€9</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Mojito Clásico</div><div class="menu-desc">Ron blanco, menta, lima y soda</div></div>
+          <div class="menu-price">€8</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Sangría de la Casa</div><div class="menu-desc">Vino tinto, frutas y brandy</div></div>
+          <div class="menu-price">€6</div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <h4>Vinos & Bebidas</h4>
+        <div class="menu-row">
+          <div><div class="menu-name">Vino de la Casa (tinto / blanco / rosado)</div></div>
+          <div class="menu-price">Incluido en menú</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Cerveza Nacional</div></div>
+          <div class="menu-price">€2.50</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Agua</div></div>
+          <div class="menu-price">€1.50</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALERÍA ────────────────────────────────────────────── -->
+<section id="galeria">
+  <div class="container">
+    <div class="galeria-header fade-up">
+      <span class="section-label">Nuestra taberna</span>
+      <h2 class="section-title">Galería</h2>
+      <p class="section-sub" style="margin-inline:auto;">Ambiente, platos y el arte del flamenco. Síguenos en redes para ver más.</p>
+    </div>
+    <div class="gallery-grid" style="margin-bottom:36px;">
+      <div class="gallery-item wide">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/28/d6/ca/taberna-la-goyesca.jpg" alt="Ambiente La Goyesca" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/28/d6/c3/taberna-la-goyesca.jpg" alt="Interior La Goyesca" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/28/d6/c2/taberna-la-goyesca.jpg" alt="Platos La Goyesca" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/28/d6/a4/taberna-la-goyesca.jpg" alt="Cocina La Goyesca" loading="lazy">
+      </div>
+      <div class="gallery-item wide">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/d2/20/97/taberna-la-goyesca.jpg" alt="La Goyesca Madrid" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/d2/20/bd/taberna-la-goyesca.jpg" alt="Taberna La Goyesca" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/d2/20/b0/taberna-la-goyesca.jpg" alt="Gastronomía La Goyesca" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/72/a9/92/taberna-la-goyesca.jpg" alt="La Goyesca taberna" loading="lazy">
+      </div>
+    </div>
+    <div class="gallery-socials">
+      <a href="https://www.instagram.com/taberna_la_goyesca/" target="_blank" rel="noopener" class="social-btn instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram · @taberna_la_goyesca
+      </a>
+      <a href="https://www.tiktok.com/discover/taberna-la-goyesca" target="_blank" rel="noopener" class="social-btn tiktok">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+        TikTok · La Goyesca
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESEÑAS ────────────────────────────────────────────── -->
+<section id="resenas">
+  <div class="container">
+    <div class="resenas-top">
+      <div class="fade-up">
+        <span class="section-label">Lo que dicen de nosotros</span>
+        <h2 class="section-title">Opiniones</h2>
+      </div>
+      <div class="rating-block fade-up">
+        <div class="rating-score">3.8</div>
+        <div class="rating-info">
+          <div class="rating-stars">★★★★☆</div>
+          <div style="font-size:14px;font-weight:600;color:var(--black);margin-bottom:2px;">Google Reviews</div>
+          <div class="rating-count">141 opiniones verificadas</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Para mí, este restaurante es uno de los mejores secretos de Madrid. Comida española auténtica a precios increíblemente bajos. Un menú completo por 11€ — difícilmente superable."</p>
+        <div class="review-author">— Visitante · TripAdvisor</div>
+        <div class="review-source">Reseña destacada</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"La Goyesca con Yolanda bailando, Zoilo el jefe y Pascual el camarero que canta ópera es un auténtico espectáculo. Ven a comer y te quedas al show. Mágico."</p>
+        <div class="review-author">— Cliente habitual · Madrid</div>
+        <div class="review-source">Reseña destacada</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Tres platos, bebida incluida, por 11€. Las camareras Fátima y Yolanda son encantadoras. Zoilo, el dueño, es un gran profesional. Sitio con alma, de los que ya no quedan."</p>
+        <div class="review-author">— Reseña en TripAdvisor</div>
+        <div class="review-source">Reseña destacada</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Excelente. Cocina bien organizada, ambiente agradable y comida casera de calidad. Las albóndigas en salsa son las mejores que he probado en Madrid. Volveré sin duda."</p>
+        <div class="review-author">— Madrid, España</div>
+        <div class="review-source">Reseña destacada</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Llevamos años viniendo para celebraciones y siempre sale perfecto. Cocinan para muchos sin perder la calidad, el flamenco pone la guinda. Un lugar único en Chamartín."</p>
+        <div class="review-author">— Familia Rodríguez · Madrid</div>
+        <div class="review-source">Reseña destacada</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Auténtico sabor de Madrid. La fabada asturiana y los calamares están para chuparse los dedos. Personal muy amable y el espectáculo de flamenco hace la velada inolvidable."</p>
+        <div class="review-author">— Turista · Barcelona</div>
+        <div class="review-source">Reseña destacada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HORARIOS & CONTACTO ────────────────────────────────── -->
+<section id="horarios">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;margin-bottom:64px;">
+      <span class="section-label">Visítanos</span>
+      <h2 class="section-title">Horarios & <em>Contacto</em></h2>
+    </div>
+    <div class="horarios-grid">
+      <div class="fade-up">
+        <h3 style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--black);margin-bottom:24px;">Horario de Apertura</h3>
+        <div class="hours-table">
+          <div class="hours-row">
+            <span class="hours-day">Lunes – Viernes</span>
+            <span class="hours-time">08:00 – 23:30</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Sábado</span>
+            <span class="hours-time">10:30 – 00:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Domingo</span>
+            <span class="hours-time closed">Cerrado</span>
+          </div>
+        </div>
+        <div class="hours-note">
+          🎭 Los espectáculos de flamenco se realizan en fechas especiales. Llámanos para consultar la programación y hacer reserva.
+        </div>
+        <div style="margin-top:32px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--black);margin-bottom:14px;">Celebraciones & Grupos</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.8;">Organizamos celebraciones privadas, cumpleaños, despedidas, comidas de empresa y cualquier ocasión especial. Con o sin espectáculo de flamenco. Consúltanos sin compromiso.</p>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="contact-box">
+          <h3>¿Hablamos?</h3>
+          <div class="contact-row">
+            <div class="icon">📞</div>
+            <div>
+              <div class="contact-label">Teléfono</div>
+              <a href="tel:+34913459826" class="contact-value">+34 913 459 826</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon">📱</div>
+            <div>
+              <div class="contact-label">Móvil</div>
+              <a href="tel:+34607996434" class="contact-value">+34 607 996 434</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon">📍</div>
+            <div>
+              <div class="contact-label">Dirección</div>
+              <span class="contact-value">Calle General Gallegos 3<br>28036 Madrid · Chamartín</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon">🚇</div>
+            <div>
+              <div class="contact-label">Metro más cercano</div>
+              <span class="contact-value" style="font-size:13px;color:rgba(255,255,255,0.5);">Colombia (L9) · Concha Espina (L9)</span>
+            </div>
+          </div>
+          <a href="tel:+34913459826" class="reserve-btn">Llamar para Reservar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAPA ───────────────────────────────────────────────── -->
+<div class="map-wrap">
+  <iframe
+    src="https://maps.google.com/maps?q=Calle+General+Gallegos+3,+Madrid&output=embed&zoom=17"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Ubicación Taberna La Goyesca">
+  </iframe>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          La Goyesca
+          <span>Taberna · Madrid · Chamartín</span>
+        </span>
+        <p>Cocina casera madrileña, flamenco en vivo y el espacio perfecto para celebrar. En el corazón de Chamartín desde siempre.</p>
+        <div class="footer-social-row">
+          <a href="https://www.instagram.com/taberna_la_goyesca/" target="_blank" rel="noopener" class="footer-social-btn" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/discover/taberna-la-goyesca" target="_blank" rel="noopener" class="footer-social-btn" title="TikTok">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="#filosofia">Nosotros</a>
+        <a href="#pilares">El Espacio</a>
+        <a href="#carta">La Carta</a>
+        <a href="#galeria">Galería</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#horarios">Horarios</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="tel:+34913459826">+34 913 459 826</a>
+        <a href="tel:+34607996434">+34 607 996 434</a>
+        <p>C/ General Gallegos 3</p>
+        <p>28036 Madrid · Chamartín</p>
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <a href="https://www.instagram.com/taberna_la_goyesca/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/discover/taberna-la-goyesca" target="_blank" rel="noopener">TikTok</a>
+        <p style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.25);">@taberna_la_goyesca</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Taberna La Goyesca · Calle General Gallegos 3, 28036 Madrid</p>
+      <p>Cocina · Flamenco · Celebraciones</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive:true });
+
+  // Hero load animation
+  const hero = document.querySelector('.hero');
+  if (hero) requestAnimationFrame(() => setTimeout(() => hero.classList.add('hero-loaded'), 80));
+
+  // Menu tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const heroEl = document.querySelector('.hero');
+  const revealTargets = [
+    '.filosofia-text p','.pilar-card','.menu-row','.gallery-item',
+    '.review-card','.hours-row','.contact-row',
+    'h2','.section-label','.section-title','.section-sub','.pilares-header p',
+    '.footer-brand','.footer-col',
+  ];
+  revealTargets.forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => {
+      if (heroEl && heroEl.contains(el)) return;
+      if (!el.classList.contains('fade-up')) el.classList.add('fade-up');
+    });
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const siblings = Array.from(e.target.parentNode.children);
+        const idx = siblings.indexOf(e.target);
+        e.target.style.transitionDelay = Math.min(idx * 60, 360) + 'ms';
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold:0.08, rootMargin:'0px 0px -30px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
